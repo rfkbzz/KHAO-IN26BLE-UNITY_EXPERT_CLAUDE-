@@ -1,0 +1,35 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "WebSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[Unity Expert] Targeting Unity 6 (6000.x) docs. Prefer site:docs.unity3d.com/6000.0 for API searches.'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'if echo \"$CLAUDE_TOOL_INPUT\" | grep -qi \"\\.cs\"; then echo \"[Unity Expert] C# file written. Quick checklist: using statements present? namespace XWORK declared? Physics in FixedUpdate (not Update)? New Input System (no legacy Input.GetAxis)? GetComponent cached in Awake?\"; fi'"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'if echo \"$CLAUDE_TOOL_INPUT\" | grep -qi \"\\.cs\"; then echo \"[Unity Expert] C# edited. Check: CompareTag instead of tag==? NetworkVariable writes only from Server? Coroutines stopped if GO disabled?\"; fi'"
+          }
+        ]
+      }
+    ]
+  }
+}
