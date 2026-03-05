@@ -1,6 +1,6 @@
-# Unity 6 Expert — Claude Code Skill
+# KHAO — Unity 6 Expert Claude Code Skill
 
-A Claude Code skill (slash command) that turns Claude into a complete Unity 6 expert. Covers **2D, 3D, VR/AR/XR, VFX, Shaders, Networking, Editor tools, Performance** — everything in the official Unity 6 documentation.
+An elite Claude Code skill (slash command) that turns Claude into a complete Unity 6 expert, powered by the **Khao** sub-agent for live documentation research. Covers **2D, 3D, VR/AR/XR, VFX, Shaders, Networking, Editor tools, Performance** — everything in the official Unity 6 documentation.
 
 **No API key. No extra tools. No cost.** Works with your existing Claude Code subscription.
 
@@ -46,8 +46,8 @@ A Claude Code skill (slash command) that turns Claude into a complete Unity 6 ex
 # Minimum: the skill command
 cp .claude/commands/unity.md YOUR_PROJECT/.claude/commands/unity.md
 
-# Optional but recommended: agent + hooks
-cp .claude/agents/unity-researcher.md YOUR_PROJECT/.claude/agents/unity-researcher.md
+# Recommended: Khao agent + hooks
+cp .claude/agents/khao.md YOUR_PROJECT/.claude/agents/khao.md
 cp .claude/settings.json YOUR_PROJECT/.claude/settings.json
 ```
 
@@ -57,11 +57,11 @@ git clone https://github.com/rfkbzz/unity-expert-claude
 
 # Windows
 copy .claude\commands\unity.md %USERPROFILE%\.claude\commands\unity.md
-copy .claude\agents\unity-researcher.md %USERPROFILE%\.claude\agents\unity-researcher.md
+copy .claude\agents\khao.md %USERPROFILE%\.claude\agents\khao.md
 
 # macOS / Linux
 cp .claude/commands/unity.md ~/.claude/commands/unity.md
-cp .claude/agents/unity-researcher.md ~/.claude/agents/unity-researcher.md
+cp .claude/agents/khao.md ~/.claude/agents/khao.md
 ```
 
 ---
@@ -117,16 +117,14 @@ In any project with Claude Code, type:
 
 ---
 
-## Agent & Hooks
+## Khao — The Sub-Agent
 
-### Sub-agent: `unity-researcher`
+**Khao** is a specialized Claude Code sub-agent included with this skill. When the `/unity` command needs to verify a specific Unity 6 API or fetch a documentation page, it automatically invokes Khao.
 
-The `.claude/agents/unity-researcher.md` sub-agent is automatically invoked by Claude Code when it needs to verify a specific Unity 6 API, fetch a documentation page, or confirm a Unity 6 feature exists.
-
-It only searches official Unity 6 sources:
+Khao only searches official Unity 6 sources:
 - `docs.unity3d.com/6000.0` — API reference & manual
 - `learn.unity.com` — official tutorials
-- `discussions.unity.com` — community solutions
+- `discussions.unity.com` — community solutions (last resort)
 
 ### Hooks (`.claude/settings.json`)
 
@@ -145,12 +143,12 @@ unity-expert-claude/
 ├── README.md
 ├── .claude/
 │   ├── commands/
-│   │   └── unity.md              ← /unity skill (all Unity 6 knowledge)
+│   │   └── unity.md       ← /unity skill (1700+ lines of Unity 6 knowledge)
 │   ├── agents/
-│   │   └── unity-researcher.md   ← Sub-agent for live Unity docs research
-│   └── settings.json             ← Hooks (PreToolUse / PostToolUse)
+│   │   └── khao.md        ← Khao sub-agent (live Unity 6 docs research)
+│   └── settings.json      ← Hooks (PreToolUse / PostToolUse)
 └── mcp/
-    └── README.md                 ← Future MCP server (live Unity docs search)
+    └── README.md          ← Future MCP server (live Unity docs search)
 ```
 
 ---
@@ -158,7 +156,7 @@ unity-expert-claude/
 ## Roadmap
 
 - [x] Claude Code Skill (`/unity` command)
-- [x] Sub-agent `unity-researcher` (live Unity 6 docs research)
+- [x] **Khao** sub-agent (live Unity 6 docs research)
 - [x] Hooks (PreToolUse / PostToolUse for C# quality checks)
 - [ ] MCP Server — real-time Unity documentation search via `docs.unity3d.com`
 - [ ] Skill variants: `/unity-2d`, `/unity-3d`, `/unity-xr`, `/unity-perf`
