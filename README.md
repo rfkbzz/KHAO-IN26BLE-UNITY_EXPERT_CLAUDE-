@@ -36,6 +36,7 @@ An elite Claude Code skill (slash command) that turns Claude into a complete Uni
 | **Editor Tools** | Custom Editors, PropertyDrawers, EditorWindow, AssetDatabase, Build Profiles |
 | **Unity 6 Exclusive** | GPU Resident Drawer, Render Graph, Sentis, Distributed Authority, Tile Palette Overlay |
 | **Platforms** | Mobile (Android/iOS), WebGL, Console, visionOS |
+| **Sprite & Tileset** | Grid detection, color variants, direction analysis, naming convention, import pipeline |
 
 ---
 
@@ -88,6 +89,18 @@ In any project with Claude Code, type:
 
 ```
 /unity How to optimize draw calls for a mobile game with 500+ sprites?
+```
+
+```
+/sprites Analyze this sprite sheet and tell me the grid size and animation structure
+```
+
+```
+/sprites How do I detect color variants in a tileset and separate them in Unity?
+```
+
+```
+/sprites I have a 4-direction character sheet — how do I build the AnimatorController?
 ```
 
 ---
@@ -143,7 +156,8 @@ unity-expert-claude/
 ├── README.md
 ├── .claude/
 │   ├── commands/
-│   │   └── unity.md       ← /unity skill (1700+ lines of Unity 6 knowledge)
+│   │   ├── unity.md       ← /unity skill (1700+ lines of Unity 6 knowledge)
+│   │   └── sprites.md     ← /sprites skill (pixel analysis, tileset slicing, animation)
 │   ├── agents/
 │   │   └── khao.md        ← Khao sub-agent (live Unity 6 docs research)
 │   └── settings.json      ← Hooks (PreToolUse / PostToolUse)
@@ -158,6 +172,7 @@ unity-expert-claude/
 - [x] Claude Code Skill (`/unity` command)
 - [x] **Khao** sub-agent (live Unity 6 docs research)
 - [x] Hooks (PreToolUse / PostToolUse for C# quality checks)
+- [x] **Sprite & Tileset Skill** (`/sprites` command — pixel scan, grid detection, naming, import pipeline)
 - [ ] MCP Server — real-time Unity documentation search via `docs.unity3d.com`
 - [ ] Skill variants: `/unity-2d`, `/unity-3d`, `/unity-xr`, `/unity-perf`
 - [ ] Update for Unity 6.1 / 6.3 LTS
