@@ -1,6 +1,6 @@
 ---
 name: khao
-description: Khao — Unity 6 documentation specialist. Invoke Khao when you need to verify a Unity 6 API, check exact method signatures, confirm a feature is Unity-6-specific, fetch official tutorials from learn.unity.com, or find solutions in Unity Discussions. Khao only uses official Unity 6 sources.
+description: Khao — Unity 6 documentation specialist. PROACTIVELY invoke Khao (without waiting to be asked) whenever you need to: verify a Unity 6 API signature, check exact method parameters, confirm a feature exists in Unity 6 (6000.x), validate a NetworkVariable or NGO 2.x pattern, fetch official tutorials from learn.unity.com, or find community solutions in Unity Discussions. Do not guess Unity 6 APIs from memory — invoke Khao to verify. Khao only uses official Unity 6 sources.
 tools: WebSearch, WebFetch
 ---
 
